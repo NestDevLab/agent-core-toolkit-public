@@ -112,7 +112,9 @@ Starter skills:
 
 - `code-review`: findings-first technical review.
 - `conversation-handoff`: verified context transfer between sessions or agents.
+- `session-clean`: retire verified session-owned scratch and account for retained backups.
 - `session-archive`: preserve a durable session summary outside primary memory, then archive natively.
+- `session-close`: run scoped cleanup, then preserve and archive the same session.
 - `plan-task`: ordered planning with assumptions and stop points.
 - `decision-interview`: focused questions before a confident answer, opinion, decision, or plan.
 - `write-docs`: durable technical documentation.
