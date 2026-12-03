@@ -8,6 +8,11 @@
       "mode": "pinned",
       "select": []
     },
+    "session-lifecycle": {
+      "source": ".",
+      "mode": "pinned",
+      "select": []
+    },
     "self-improve": {
       "source": "git:https://github.com/eai-org/agent-toolkit.git#17f5861e66800e0c0af702ea837ad7911c42099f",
       "mode": "pinned",
@@ -54,7 +59,10 @@
         "decision-interview": {
           "suggests": ["brainstorming", "good-thinking", "grilling"]
         },
-        "plan-task": { "requires": ["decision-ui:skills/decision-interview"] }
+        "plan-task": { "requires": ["decision-ui:skills/decision-interview"] },
+        "session-close": {
+          "requires": ["session-lifecycle:skills/session-clean", "session-lifecycle:skills/session-archive"]
+        }
       }
     },
     {
