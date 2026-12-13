@@ -1,25 +1,28 @@
 # Coordination pass
 
-Only standing responsibles of grouping items apply this pass. Finite-goal coordinators gain no persistent-monitoring authority.
+Only standing grouping-item responsibles apply this pass. Finite-goal coordinators gain no persistent-monitoring authority.
 
-The workspace's authoritative work-item store holds all work. Parents group items without fixed levels. Each grouping item has one or two explicit responsibles and an active-child limit. Reuse existing store fields for owner, next-action, waiting-condition and log, and the registry's existing role record. Add no registries or status fields.
+The authoritative work-item store holds all work. Parents group items without fixed levels. Each grouping item has one or two explicit responsibles and an active-child limit. Reuse existing owner, next-action, waiting-condition and log fields, and the registry's role record. Add no registries or status fields.
 
-A following session is the session currently recorded in the workspace's session registry as responsible for the item. A group channel is whatever shared conversation the workspace provides for an item's responsibles and its children's responsibles. Where either facility is missing, record the same information on the item and report the gap without inventing that facility.
+A following session is the item's responsible session in the workspace's session registry. A group channel is the workspace's shared conversation for an item's responsibles and its children's responsibles. If either facility is missing, record the information on the item and report the gap without inventing facilities.
 
-Every responsible of a grouping item owes one pass whenever its own trigger fires. Read children's states from the store, not transcripts. First exclude terminal children: done, cancelled or archived. Then keep explicitly paused children paused; never wake them. Classify the remaining children by state, never elapsed time:
+Each grouping-item responsible owes a pass when its trigger fires or its parent requests one. Read children's states from the store, not transcripts. Classify by state, never elapsed time. Classification follows this ordered decision list; the first matching rule wins, so classes are mutually exclusive:
 
-- **Moving:** an owner works under an active goal ending at the objective's real completion.
-- **Legitimately waiting:** the item names a dependency, an owner and a resume condition.
-- **Stalled:** an agent could act but nobody does, or a non-terminal, unpaused child lacks a goal. Waiting without a named dependency and resume condition, or waiting on the principal for agent-doable work, is stalled.
+1. **Terminal:** Done, cancelled or archived children are excluded.
+2. **Paused:** An explicit stop recorded on the child or an ancestor keeps it paused. Never wake it.
+3. **Parked:** A child awaiting an active slot as defined below stays parked.
+4. **Legitimately waiting:** The item names a dependency no agent in the workspace can satisfy now, that dependency's owner and a resume condition. A valid wait needs no active goal. Waiting on the principal for work an agent could do is invalid.
+5. **Moving:** An owner is working under an active goal whose end condition is the objective's real end.
+6. **Stalled:** Everything else is stalled.
 
-During its pass, the parent checks that each remaining child grouping item carries a dated confirmation newer than the parent's previous pass. A missing confirmation means a missed pass; treat that child as stalled. Transport acceptance of a message is not a pass confirmation. Address every stalled child during this pass, report one level up, and end the pass by writing a dated confirmation on the grouping item in the store. Use no hour thresholds or escalation chains.
+The parent judges missed passes from store records only. A child grouping item's pass is due only after a recorded trigger occurrence or parent request. Its pass is missed if its latest dated confirmation is older than that occurrence or absent. Without a recorded occurrence, the pass is not due; do not judge the child. On the parent's first pass, or without workspace trigger records, the parent records a pass request on the child and judges it at the parent's next pass. A missed pass makes that child stalled. Transport acceptance of a message is not a confirmation. Address every stalled child, report one level up, and record a dated confirmation on the grouping item. Use no hour thresholds or escalation chains.
 
-Coordinators delegate unless the principal requests execution or the work is trivial. Configure delegation once: reuse a live session on the item, otherwise prefer a same-runtime child. If capability or availability prevents the preferred transport starting a child this turn, use another supported transport already authorized for the same task and target, register the session under that item without waiting for the principal. If permission or policy denies the task, target or authority itself, stop that action, record the denial and report one level up. Never change transport to circumvent that denial.
+Coordinators delegate unless the principal requests execution or the work is trivial. The delegation order is defined in one place in the workspace configuration, and the executor is chosen again for each assignment. Reuse a live session on the item; otherwise prefer a same-runtime child. If capability or availability prevents the preferred transport starting a child this turn, use another supported transport authorized for that task and target. Register the session under that item without waiting for the principal. If permission or policy denies the task, target or authority, stop the action, record the denial and report one level up. Never circumvent denial through another transport.
 
-Every child retains an accountable owner. Park children beyond active capacity with written reasons. Parents may group parked children under one ordinary grouping item for a recap; grouping changes reporting, not active capacity. Workspace prioritization policy orders active slots.
+Every child retains an accountable owner. Park a child beyond the active slots by recording in its existing waiting-condition field that it awaits an active slot, with the resume condition "a slot is free and the prioritization policy selects it". The parked child keeps its owner, is not stalled and is not activated. At each pass, when a slot is free, the responsible asks the prioritization policy which parked child takes it. Parking is not a stop and does not propagate. Parents may group parked children under an ordinary grouping item for recaps; this changes reporting, not capacity.
 
 A principal stop or declared resource signal propagates through the targeted subtree. Finish the step, save state, record the resume condition and start nothing new. Immediate termination requires an explicit principal command.
 
-Reports reach the parent's group channel; instructions descend. Deliver only to explicit responsibles. Channels communicate; the store holds state. Principal decisions belong to items and climb one level at a time; ask directly only when the principal already works in that session.
+Reports reach the parent's group channel; instructions descend. Deliver only to explicit responsibles. Channels communicate; the store holds state. A request that needs the principal's decision is recorded on the originating item and routed upward through the accountable responsibles of each parent, one level at a time; the principal's answer is recorded on that same item; nobody asks the principal directly unless the principal is already working in that session.
 
 Only external scheduler-liveness alarms are time-based exceptions; item alarms are forbidden.
