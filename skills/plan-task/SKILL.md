@@ -31,3 +31,11 @@ A useful plan includes:
 - Risks and open questions
 
 Keep the plan specific enough that an implementer can execute it without hidden context.
+
+## Session goals
+
+Also load this skill when opening or resuming a task that spans turns. Before
+execution, follow the [session-goal contract](references/session-goals.md) to
+activate a verifiable native goal, preserve the full requested scope, record
+owned waits, and close the goal before handoff. A plan or relayed goal text alone
+does not activate runtime goal state.
