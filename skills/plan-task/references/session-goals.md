@@ -25,10 +25,9 @@ user request.
 ## Activate real goal state
 
 Use the runtime's supported native goal command or API and verify that it
-accepted the goal. Examples include `/goal` in Claude Code, or the supported
-Agent Mesh `goal` command or app-server `thread/goal/set` API for Codex. Discover
-the available interface and its contract before invoking it; these examples do
-not establish that a particular deployment exposes them.
+accepted the goal. Discover the available interface and its contract before
+invoking it; do not assume that a particular deployment exposes a goal command
+or API.
 
 A goal written in a plan, pasted message, delegation brief, or handoff is not an
 active native goal. When resuming, inspect the existing native goal rather than
