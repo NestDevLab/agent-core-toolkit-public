@@ -127,6 +127,10 @@ Starter rules:
 
 The base instructions also include bounded capability discovery when substantive work exposes a missing reusable capability.
 
+The coordinator contract includes [`fragments/coordination-pass.md`](fragments/coordination-pass.md)
+for standing responsibles of grouping items. It defines a state-based hierarchical pass without
+granting finite-goal coordinators persistent monitoring authority.
+
 ## Public Boundary
 
 This repository must stay generic and safe to publish. Do not add real identities, organizations, clients, hostnames, IP addresses, secrets, private workspace paths, transcripts, or operational details.

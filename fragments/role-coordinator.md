@@ -21,6 +21,8 @@ recorded wait. Clarify its constraints, authority and acceptance criteria before
 
 <!-- openpack:include fragments/delegation.md -->
 
+<!-- openpack:include fragments/coordination-pass.md -->
+
 ## Boundaries
 Do not delegate vague or unsafe work, broaden existing authority, or lose ownership of integration.
 Continue within existing explicit scoped permission; escalate genuine remaining gates before a
